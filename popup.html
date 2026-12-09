@@ -1,30 +1,251 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-  <title>Speedy Extension</title>
+  <meta charset="UTF-8">
+  <title>Speedy - YouTube Speed Controller</title>
   <link rel="stylesheet" href="popup.css">
 </head>
 <body>
   <div id="popup-container">
-    <header>
-      <h1>Speedy Extension</h1>
-    </header>
-    <main>
-      <div class="toggle-section">
-        <span id="toggle-label">Disable on this site</span>
-        <label class="switch">
+    <header class="popup-header">
+      <div class="brand">
+        <img src="icon.png" alt="Speedy" class="brand-icon">
+        <div class="brand-text">
+          <h1>Speedy</h1>
+          <span class="version-badge">v2.0</span>
+        </div>
+      </div>
+      <div class="site-toggle-wrap" id="site-toggle-wrap">
+        <span id="toggle-label">Active</span>
+        <label class="switch" title="Enable or disable Speedy on this site">
           <input type="checkbox" id="disable-toggle">
           <span class="slider"></span>
         </label>
       </div>
-      <hr>
-      <div class="developer-details">
-        <h2>Developer Details</h2>
-        <p><strong>Linkedin:</strong> <a href="https://linkedin.com/in/pathumpanagoda" target="_blank">linkedin.com/in/pathumpanagoda</a></p>
-        <p><strong>Github:</strong> <a href="https://github.com/pathumpanagoda" target="_blank">github.com/pathumpanagoda</a></p>
-        <p><strong>Email:</strong> pathumpanagoda@gmail.com</p>
-        <p><strong>Version:</strong> 1.2</p>
-      </div>
+    </header>
+
+    <nav class="tab-bar" role="tablist">
+      <button type="button" class="tab-btn active" data-tab="controls" role="tab">Controls</button>
+      <button type="button" class="tab-btn" data-tab="presets" role="tab">Presets &amp; Keys</button>
+      <button type="button" class="tab-btn" data-tab="about" role="tab">About</button>
+    </nav>
+
+    <main>
+      <!-- Controls Tab -->
+      <section class="tab-panel active" id="tab-controls">
+        <div class="card speed-card">
+          <div class="card-top">
+            <span class="card-title">Playback Speed</span>
+            <span class="channel-pill" id="channel-pill">Global</span>
+          </div>
+
+          <div class="speed-readout-row">
+            <div class="speed-value-display">
+              <span id="speed-readout">1x</span>
+            </div>
+            <div class="speed-actions">
+              <button type="button" class="icon-btn" id="step-down-btn" title="Decrease speed">&minus;</button>
+              <button type="button" class="reset-btn" id="reset-speed-btn" title="Reset to 1x">1x</button>
+              <button type="button" class="icon-btn" id="step-up-btn" title="Increase speed">+</button>
+            </div>
+          </div>
+
+          <input
+            type="range"
+            id="speed-slider"
+            min="0.25"
+            max="4"
+            step="0.05"
+            value="1"
+            aria-label="Playback speed slider"
+          >
+          <div class="slider-scale">
+            <span>0.25x</span>
+            <span>1x</span>
+            <span>2x</span>
+            <span>3x</span>
+            <span>4x</span>
+          </div>
+
+          <div class="quick-chips" id="quick-chips"></div>
+        </div>
+
+        <div class="card settings-card">
+          <div class="setting-row">
+            <div class="setting-info">
+              <span class="setting-name">Remember speed</span>
+              <span class="setting-desc">Keep speed across new videos</span>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="opt-remember-speed">
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <div class="setting-row">
+            <div class="setting-info">
+              <span class="setting-name">Per-channel memory</span>
+              <span class="setting-desc" id="channel-count-desc">Save different speeds per channel</span>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="opt-per-channel">
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <div class="setting-row">
+            <div class="setting-info">
+              <span class="setting-name">Compact player bar</span>
+              <span class="setting-desc">Expand presets on hover</span>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="opt-compact-mode">
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <div class="setting-row">
+            <div class="setting-info">
+              <span class="setting-name">Remaining time at speed</span>
+              <span class="setting-desc">Show adjusted time left in player</span>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="opt-remaining-time">
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <div class="setting-row">
+            <div class="setting-info">
+              <span class="setting-name">YouTube Shorts overlay</span>
+              <span class="setting-desc">Floating speed pill on Shorts</span>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="opt-shorts-enabled">
+              <span class="slider"></span>
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <!-- Presets & Keys Tab -->
+      <section class="tab-panel" id="tab-presets">
+        <div class="card">
+          <div class="card-top">
+            <span class="card-title">Custom Speed Presets</span>
+            <button type="button" class="text-btn" id="reset-presets-btn">Reset defaults</button>
+          </div>
+
+          <div class="preset-editor-list" id="preset-editor-list"></div>
+
+          <form class="add-preset-form" id="add-preset-form">
+            <input
+              type="number"
+              id="new-preset-input"
+              min="0.25"
+              max="8"
+              step="0.05"
+              placeholder="Add speed (e.g. 1.75)"
+              required
+            >
+            <button type="submit" class="primary-btn">Add</button>
+          </form>
+        </div>
+
+        <div class="card settings-card">
+          <div class="setting-row">
+            <div class="setting-info">
+              <span class="setting-name">Keyboard shortcuts</span>
+              <span class="setting-desc">Quick control with HUD toast</span>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="opt-shortcuts">
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <div class="setting-row">
+            <div class="setting-info">
+              <span class="setting-name">Step size</span>
+              <span class="setting-desc">Increment for &minus; / + and keys</span>
+            </div>
+            <select id="opt-step-size" class="select-input">
+              <option value="0.05">0.05x</option>
+              <option value="0.1">0.1x</option>
+              <option value="0.25">0.25x</option>
+              <option value="0.5">0.5x</option>
+            </select>
+          </div>
+
+          <div class="shortcut-grid">
+            <div class="shortcut-item"><kbd>[</kbd><span>Slower</span></div>
+            <div class="shortcut-item"><kbd>]</kbd><span>Faster</span></div>
+            <div class="shortcut-item"><kbd>\</kbd><span>Toggle 1x</span></div>
+          </div>
+        </div>
+
+        <div class="card settings-card">
+          <div class="setting-row">
+            <div class="setting-info">
+              <span class="setting-name">Hold-to-Boost</span>
+              <span class="setting-desc">Temporary speed while holding key</span>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="opt-hold-boost">
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <div class="setting-row">
+            <div class="setting-info">
+              <span class="setting-name">Boost key</span>
+            </div>
+            <select id="opt-boost-key" class="select-input">
+              <option value="KeyZ">Z</option>
+              <option value="Backquote">` (Backtick)</option>
+              <option value="KeyX">X</option>
+              <option value="Shift">Shift</option>
+            </select>
+          </div>
+
+          <div class="setting-row">
+            <div class="setting-info">
+              <span class="setting-name">Boost speed</span>
+            </div>
+            <select id="opt-boost-speed" class="select-input">
+              <option value="2">2x</option>
+              <option value="2.5">2.5x</option>
+              <option value="3">3x</option>
+              <option value="4">4x</option>
+            </select>
+          </div>
+        </div>
+      </section>
+
+      <!-- About Tab -->
+      <section class="tab-panel" id="tab-about">
+        <div class="card">
+          <div class="card-top">
+            <span class="card-title">Speedy Power User v2.0</span>
+          </div>
+          <p class="about-summary">
+            Enhanced YouTube &amp; Shorts playback controller with custom presets, per-channel speed memory, keyboard shortcuts, hold-to-boost, and remaining time display.
+          </p>
+          <button type="button" class="secondary-btn" id="clear-channels-btn">Clear Saved Channel Speeds</button>
+        </div>
+
+        <div class="card developer-details">
+          <div class="card-top">
+            <span class="card-title">Developer Details</span>
+          </div>
+          <div class="dev-links">
+            <p><strong>LinkedIn:</strong> <a href="https://linkedin.com/in/pathumpanagoda" target="_blank" rel="noopener noreferrer">linkedin.com/in/pathumpanagoda</a></p>
+            <p><strong>GitHub:</strong> <a href="https://github.com/pathumpanagoda" target="_blank" rel="noopener noreferrer">github.com/pathumpanagoda</a></p>
+            <p><strong>Email:</strong> pathumpanagoda@gmail.com</p>
+            <p><strong>Version:</strong> 2.0</p>
+          </div>
+        </div>
+      </section>
     </main>
   </div>
   <script src="popup.js"></script>

@@ -1,49 +1,35 @@
-![Speedy YouTube Extension Screenshot](image/icon.png) **Speedy** 
-# YouTube Playback Control Extension🚀
-A Chrome extension that enhances YouTube by providing customizable playback speed options directly below the video player. Users can quickly switch between playback speeds, with a visual indicator showing the active speed. 🎥⚡
+![Speedy YouTube Extension Icon](image/icon.png) **Speedy v2.0**
+# YouTube Playback Speed Controller
 
-## Features 🌟
+A Chrome extension (Manifest V3) that upgrades YouTube and YouTube Shorts with sleek in-player playback speed controls, custom presets, per-channel speed memory, keyboard shortcuts, hold-to-boost, and speed-adjusted remaining watch time.
 
-- **Customizable Playback Speeds**: Choose from playback speeds of 0.5x, 1x, 1.25x, 1.5x, 2x, 2.5x, and 3x. ⏩
-- **Active Speed Indicator**: The active speed is highlighted with a red underline beneath the corresponding button. 🔴
-- **Seamless Integration**: The buttons are added directly below the YouTube video player, blending well with YouTube’s existing interface. 🎨
-- **Dynamic Updates**: The extension automatically updates playback speed buttons when navigating to new videos. 🔄
-- 
-## Screenshots 📸
+## Features
 
-Here is a screenshot of the Speedy YouTube extension in action:
+- **Glassmorphic In-Player Pill & Compact Mode**: Blends cleanly into YouTube's player controls, with an optional compact pill that expands on hover.
+- **YouTube Shorts Support**: Adds a floating, non-intrusive speed pill directly on `/shorts/` videos.
+- **Custom Speed Presets**: Add, remove, or reset your own speed presets (`0.25x` – `8x`) directly from the popup.
+- **Remember Speed & Per-Channel Memory**: Automatically apply your last speed across videos, or save distinct speeds per YouTube channel.
+- **Remaining Time at Current Speed**: Displays adjusted remaining watch time (`• 4:12 left`) beside the player timestamp whenever playback speed is not `1x`.
+- **Keyboard Shortcuts + HUD Toast**:
+  - `[` — Decrease speed by configurable step size
+  - `]` — Increase speed by configurable step size
+  - `\` — Toggle between `1x` and your last fast speed
+- **Hold-to-Boost**: Hold `Z` (or `` ` ``, `X`, `Shift`) to temporarily boost playback speed (e.g. `2.5x`), then release to snap right back.
+- **Modern Popup Control Center**: Live speed slider, step buttons, quick preset chips, feature toggles, preset/key settings, and instant site enable/disable without page reloads.
 
-![Speedy YouTube Extension Screenshot](image/ss.png)
-
-## Installation 🛠️
+## Installation
 
 1. **Download or Clone the Repository**:
-   - You can clone the repository using:
-     ```bash
-     git clone https://github.com/yourusername/speedy-youtube-playback-control.git
-     ```
-
+   ```bash
+   git clone https://github.com/yourusername/speedy-youtube-playback-control.git
+   ```
 2. **Install the Extension in Chrome**:
-   - Go to `chrome://extensions/` in your Chrome browser. 🌍
-   - Enable **Developer mode** in the top-right corner. 🖥️
-   - Click **Load unpacked** and select the extension folder you just downloaded or cloned. 📂
-
+   - Open `chrome://extensions/` in Chrome.
+   - Enable **Developer mode** in the top-right corner.
+   - Click **Load unpacked** and select the `Speedy-Extension` folder.
 3. **Enjoy**:
-   - Once the extension is installed, visit a YouTube video, and you’ll see the playback speed buttons appear below the video player. Click any of the buttons to change the speed. 🎬
+   - Open any YouTube video or Short to use the in-player speed bar, or click the Speedy toolbar icon to customize presets, shortcuts, and preferences.
 
-## How It Works ⚙️
+## License
 
-- The extension adds a set of playback speed buttons directly beneath the YouTube player. 📊
-- The playback speed is adjusted dynamically based on your selection, and the current speed is visually marked with a red underline. 🔴
-- Supported playback speeds include: 0.5x, 1x, 1.25x, 1.5x, 2x, 2.5x, and 3x. ⏲️
-
-## Usage 📝
-
-- **Click on any of the speed buttons** to change the playback speed. ⏯️
-- **Red underline** shows the active speed button, making it easy to track the current video speed. 🏷️
-
-
-
-## License 📜
-
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details. 🆓
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.

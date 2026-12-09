@@ -1,18 +1,19 @@
 {
   "manifest_version": 3,
   "name": "Speedy - YouTube Playback Speed Controller",
-  "version": "1.2",
-  "description": "Adds playback speed buttons below YouTube videos.",
-  "permissions": ["scripting", "tabs", "storage"],
+  "version": "2.0",
+  "description": "Customizable playback speed controls, shortcuts, hold-to-boost, per-channel memory, and remaining time for YouTube & Shorts.",
+  "permissions": ["storage", "tabs"],
   "host_permissions": ["https://*.youtube.com/*"],
   "background": {
     "service_worker": "background.js"
   },
   "content_scripts": [
     {
-      "matches": ["https://*.youtube.com/watch*"],
+      "matches": ["https://*.youtube.com/*"],
       "js": ["content.js"],
-      "css": ["styles.css"]
+      "css": ["styles.css"],
+      "run_at": "document_idle"
     }
   ],
   "action": {
