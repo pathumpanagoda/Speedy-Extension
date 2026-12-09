@@ -1,45 +1,52 @@
 #speedy-bar,
 #speedy-shorts-bar {
+  --speedy-bar-height: 44px;
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  height: 30px;
-  padding: 2px 4px;
+  height: var(--speedy-bar-height);
+  padding: 4px 6px;
   border-radius: 999px;
-  background: rgba(18, 18, 22, 0.72);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+  background: rgba(28, 28, 30, 0.55);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.22);
   font-family: "YouTube Sans", "Roboto", -apple-system, BlinkMacSystemFont, sans-serif;
   box-sizing: border-box;
   vertical-align: middle;
 }
 
+.ytp-big-mode #speedy-bar {
+  --speedy-bar-height: 48px;
+}
+
 #speedy-bar {
-  margin: auto 10px;
+  margin: auto 8px;
   align-self: center;
 }
 
 #speedy-shorts-bar {
+  --speedy-bar-height: 36px;
   position: absolute;
   top: 14px;
   left: 14px;
   z-index: 60;
+  padding: 3px 5px;
 }
 
 .speedy-trigger {
-  display: inline-flex;
+  display: none;
   align-items: center;
   justify-content: center;
-  height: 24px;
-  min-width: 40px;
-  padding: 0 8px;
+  height: calc(var(--speedy-bar-height) - 8px);
+  min-width: 44px;
+  padding: 0 10px;
   border: none;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.12);
   color: #f1f1f1;
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
   cursor: pointer;
@@ -47,12 +54,23 @@
   flex-shrink: 0;
 }
 
+#speedy-bar.speedy-compact .speedy-trigger,
+#speedy-shorts-bar .speedy-trigger {
+  display: inline-flex;
+}
+
+#speedy-shorts-bar .speedy-trigger {
+  height: 28px;
+  min-width: 40px;
+  font-size: 12px;
+}
+
 .speedy-trigger:hover {
   background: rgba(255, 255, 255, 0.22);
 }
 
 .speedy-trigger.speedy-non-default {
-  background: rgba(255, 0, 51, 0.24);
+  background: rgba(255, 0, 51, 0.26);
   color: #ff6b81;
   box-shadow: inset 0 0 0 1px rgba(255, 0, 51, 0.45);
 }
@@ -60,7 +78,7 @@
 .speedy-drawer {
   display: inline-flex;
   align-items: center;
-  gap: 2px;
+  gap: 3px;
   transition: max-width 0.24s ease, opacity 0.2s ease, margin 0.2s ease;
 }
 
@@ -76,7 +94,7 @@
 #speedy-bar.speedy-compact:focus-within .speedy-drawer,
 #speedy-shorts-bar:hover .speedy-drawer,
 #speedy-shorts-bar:focus-within .speedy-drawer {
-  max-width: 480px;
+  max-width: 520px;
   opacity: 1;
   pointer-events: auto;
   margin-left: 2px;
@@ -93,31 +111,42 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  height: 24px;
+  height: calc(var(--speedy-bar-height) - 10px);
   border: none;
   border-radius: 999px;
   background: transparent;
-  color: rgba(255, 255, 255, 0.84);
+  color: rgba(255, 255, 255, 0.88);
   font-family: inherit;
-  font-size: 11.5px;
+  font-size: 12.5px;
   font-weight: 500;
   font-variant-numeric: tabular-nums;
   cursor: pointer;
   transition: background-color 0.16s ease, color 0.16s ease, transform 0.1s ease;
 }
 
+#speedy-shorts-bar .speedy-button,
+#speedy-shorts-bar .speedy-step-btn {
+  height: 28px;
+  font-size: 11.5px;
+}
+
 .speedy-button {
-  padding: 0 7px;
-  min-width: 32px;
+  padding: 0 9px;
+  min-width: 34px;
 }
 
 .speedy-step-btn {
-  width: 22px;
+  width: calc(var(--speedy-bar-height) - 12px);
   padding: 0;
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 600;
-  color: rgba(255, 255, 255, 0.72);
-  background: rgba(255, 255, 255, 0.06);
+  color: rgba(255, 255, 255, 0.78);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+#speedy-shorts-bar .speedy-step-btn {
+  width: 26px;
+  font-size: 13px;
 }
 
 .speedy-button:hover,

@@ -376,6 +376,20 @@
     document.getElementById('speedy-toast')?.remove();
   }
 
+  function syncBarHeight() {
+    const bar = document.getElementById('speedy-bar');
+    if (!bar) return;
+    const ref =
+      document.querySelector('#movie_player .ytp-right-controls') ||
+      document.querySelector('#movie_player .ytp-time-display') ||
+      document.querySelector('#movie_player .ytp-play-button');
+    if (!ref) return;
+    const height = Math.round(ref.getBoundingClientRect().height);
+    if (height >= 32 && height <= 60) {
+      bar.style.setProperty('--speedy-bar-height', `${height}px`);
+    }
+  }
+
   function mountWatchUI() {
     document.getElementById('speedy-shorts-bar')?.remove();
     const controlsContainer = document.querySelector('#movie_player .ytp-left-controls');
@@ -388,6 +402,7 @@
       document.getElementById('speedy-bar').classList.toggle('speedy-compact', Boolean(settings.compactMode));
     }
 
+    syncBarHeight();
     ensureRemainingTimeBadge();
     updateActiveButtons();
   }
@@ -664,6 +679,8 @@
   document.addEventListener('keydown', handleKeyDown, true);
   document.addEventListener('keyup', handleKeyUp, true);
   window.addEventListener('blur', releaseBoost);
+  window.addEventListener('resize', syncBarHeight);
+  document.addEventListener('fullscreenchange', () => setTimeout(syncBarHeight, 80));
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) releaseBoost();
   });
